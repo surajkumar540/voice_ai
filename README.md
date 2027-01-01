@@ -4,7 +4,7 @@ An AI voice receptionist for a demo clinic. A patient speaks in Hindi, English o
 
 All patient data in this project is fake.
 
-**Status:** early development. The backend health endpoint and a basic web page are in place.
+**Status:** early development. Database, booking logic and a basic web page are in place.
 
 ## Setup (Windows, PowerShell)
 
@@ -21,6 +21,8 @@ docker compose up -d
 cd backend
 py -3.11 -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements.txt
+.venv\Scripts\alembic.exe upgrade head      # create tables
+.venv\Scripts\python.exe -m app.seed       # load the fake demo clinic
 .venv\Scripts\python.exe -m uvicorn app.main:app --reload
 ```
 
@@ -34,6 +36,8 @@ npm run dev
 ```
 
 ## Tests
+
+Tests need the database container running. They use a separate `voicedesk_test` database, which is created automatically and wiped on every run.
 
 ```powershell
 cd backend
